@@ -2,6 +2,7 @@ from pydantic import BaseModel, EmailStr, field_validator
 from typing import Optional, List
 from datetime import datetime
 from uuid import UUID
+from pydantic import field_serializer
 
 #user schemas
 
@@ -31,6 +32,15 @@ class UserResponse(BaseModel):
     username: str
     avatar_url: Optional[str]
     created_at: datetime
+
+    @field_serializer('created_at')
+    def serialize_created_at(self, dt: datetime, _info):
+        """Serialize datetime to ISO format with timezone"""
+        if dt.tzinfo is None:
+            # If naive datetime, assume UTC
+            from datetime import timezone
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt.isoformat()
 
     class Config:
         from_attributes = True
@@ -67,6 +77,15 @@ class PostResponse(BaseModel):
     comment_count: int
     is_liked_by_user: Optional[bool] = False  # To indicate if the requesting user liked the post
 
+    @field_serializer('created_at')
+    def serialize_created_at(self, dt: datetime, _info):
+        """Serialize datetime to ISO format with timezone"""
+        if dt.tzinfo is None:
+            # If naive datetime, assume UTC
+            from datetime import timezone
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt.isoformat()
+
     class Config:
         from_attributes = True
 
@@ -92,6 +111,15 @@ class CommentResponse(BaseModel):
     content: str
     username:str
     created_at: datetime
+
+    @field_serializer('created_at')
+    def serialize_created_at(self, dt: datetime, _info):
+        """Serialize datetime to ISO format with timezone"""
+        if dt.tzinfo is None:
+            # If naive datetime, assume UTC
+            from datetime import timezone
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt.isoformat()
 
     class Config:
         from_attributes = True

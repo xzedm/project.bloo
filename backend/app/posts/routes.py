@@ -211,7 +211,7 @@ def get_post(
     
     # add computed fields
     post.like_count = like_count
-    post.comments_count = comment_count
+    post.comment_count = comment_count
     post.is_liked_by_current_user = is_liked
     post.username = username
 
